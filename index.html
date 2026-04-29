@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clash of Clans Troop Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Clash of Clans Troop Viewer</h1>
+    </header>
+
+    <main>
+      <div class="controls">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by ID or Name..."
+        />
+        <button id="search-btn">Search</button>
+        <button id="show-all-btn">Show All</button>
+        <button id="random-btn">Random Troop</button>
+      </div>
+
+      <div class="filter-bar">
+        <button id="filter-elixir-btn">Filter Elixir</button>
+        <button id="filter-dark-elixir-btn">Filter Dark Elixir</button>
+        <button id="top-troops-btn">Top 5 HP</button>
+      </div>
+
+      <div id="stats-container" class="stats-banner">Loading stats...</div>
+
+      <section id="troop-container" class="troop-grid"></section>
+
+      <!-- ==================== EDIT MODAL ==================== -->
+      <div id="edit-modal" class="modal">
+        <div class="modal-content add-form-container">
+          <h2>Edit Troop</h2>
+          <form id="edit-troop-form">
+            <input type="hidden" id="edit-id" />
+
+            <label for="edit-name">Name</label>
+            <input type="text" id="edit-name" placeholder="Name" required />
+
+            <label for="edit-type">Type</label>
+            <select id="edit-type">
+              <option value="Elixir">Elixir</option>
+              <option value="Dark Elixir">Dark Elixir</option>
+            </select>
+
+            <label for="edit-hp">HP</label>
+            <input type="number" id="edit-hp" placeholder="HP" required />
+
+            <label for="edit-dps">DPS</label>
+            <input type="number" id="edit-dps" placeholder="DPS" />
+
+            <label for="edit-housingSpace">Housing Space</label>
+            <input type="number" id="edit-housingSpace" placeholder="Space" />
+
+            <div class="modal-actions">
+              <button type="submit">Update Troop</button>
+              <button type="button" id="close-modal-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== ADD TROOP FORM ==================== -->
+      <section class="add-form-container">
+        <h2>Add a New Troop</h2>
+        <form id="add-troop-form">
+          <label for="add-id">Troop ID (custom)</label>
+          <input
+            type="number"
+            id="add-id"
+            name="id"
+            placeholder="Custom ID (e.g. 101)"
+          />
+
+          <label for="name">Troop Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Troop Name"
+            required
+          />
+
+          <label for="type">Type</label>
+          <select id="type" name="type" required>
+            <option value="" disabled selected>Select Type</option>
+            <option value="Elixir">Elixir</option>
+            <option value="Dark Elixir">Dark Elixir</option>
+          </select>
+
+          <label for="hp">Health Points</label>
+          <input
+            type="number"
+            id="hp"
+            name="hp"
+            placeholder="Health Points"
+            required
+          />
+
+          <label for="dps">Damage Per Second</label>
+          <input
+            type="number"
+            id="dps"
+            name="dps"
+            placeholder="Damage Per Second"
+          />
+
+          <label for="housingSpace">Housing Space</label>
+          <input
+            type="number"
+            id="housingSpace"
+            name="housingSpace"
+            placeholder="Housing Space"
+          />
+
+          <button type="submit">Add Troop</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
